@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>학교생활로 알아보는 MBTI</title>
+<style>
+:root{--p:#4967e8;--g:#18a999;--bg:#f5f7fc;--text:#192238;--muted:#6e788c;--line:#e5e9f2}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 10% 5%,#dfe6ff,transparent 28rem),radial-gradient(circle at 90% 15%,#dff7f2,transparent 26rem),var(--bg)}
+button,input{font:inherit}.wrap{width:min(920px,calc(100% - 24px));margin:auto;padding:28px 0 50px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;margin-bottom:18px}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--p),var(--g))}
+.card{background:rgba(255,255,255,.94);border:1px solid #fff;border-radius:28px;box-shadow:0 18px 50px rgba(38,54,92,.12);overflow:hidden}.screen{display:none}.screen.active{display:block;animation:up .3s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;padding:46px}.eyebrow{color:var(--g);font-weight:900;margin-bottom:12px}.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.04;letter-spacing:-.06em;margin:0 0 18px}.grad{color:transparent;background:linear-gradient(100deg,var(--p),var(--g));background-clip:text;-webkit-background-clip:text}.hero p{color:var(--muted);line-height:1.75;word-break:keep-all}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.chip,.tag{padding:9px 12px;border-radius:999px;background:#eef2ff;color:#334fc3;font-weight:800;font-size:.88rem}.startrow{display:flex;gap:10px}.startrow input{flex:1;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;outline:none}.startrow input:focus{border-color:var(--p);box-shadow:0 0 0 4px #4967e81a}
+.primary,.secondary{min-height:50px;padding:0 19px;border:0;border-radius:14px;cursor:pointer;font-weight:900}.primary{color:#fff;background:linear-gradient(135deg,var(--p),#2d4bc9);box-shadow:0 10px 24px #4967e83d}.secondary{color:#334fc3;background:#fff;border:1px solid #dce2f4}.visual{display:grid;place-items:center;min-height:310px}.molecule{position:relative;width:260px;height:260px;border-radius:50%;background:linear-gradient(145deg,#e9eeff,#e6faf6);box-shadow:inset 0 0 0 1px #fff}.atom{position:absolute;display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:900;box-shadow:0 12px 28px #24345c33}.a{width:92px;height:92px;left:84px;top:30px;background:linear-gradient(135deg,var(--p),#8296f3)}.b{width:72px;height:72px;left:24px;bottom:34px;background:linear-gradient(135deg,var(--g),#5bd7ca)}.c{width:78px;height:78px;right:18px;bottom:28px;background:linear-gradient(135deg,#ff9d42,#ffc56f)}.note{margin:0 46px 36px;padding:13px 15px;border-radius:13px;background:#fff8e6;color:#705c34;font-size:.85rem;line-height:1.6}
+.quiz,.result{padding:34px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-weight:800;font-size:.9rem}.track{height:11px;background:#e9edf5;border-radius:999px;overflow:hidden;margin:14px 0 30px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--g));transition:.25s}.qnum{color:var(--p);font-weight:900}.question{min-height:88px;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.35;letter-spacing:-.03em;margin:10px 0 24px;word-break:keep-all}.choices{display:grid;gap:13px}.choice{width:100%;min-height:86px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--text);cursor:pointer;font-weight:800;line-height:1.55;box-shadow:0 8px 20px #1f2d5010}.choice:hover{transform:translateY(-2px);border-color:#8fa0ee}.key{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:9px;border-radius:9px;color:#334fc3;background:#eef2ff}.qfoot{display:flex;justify-content:space-between;margin-top:22px}.textbtn{border:0;background:none;color:var(--muted);font-weight:800;cursor:pointer}.textbtn:disabled{opacity:.35}
+.resulttop{display:grid;grid-template-columns:.75fr 1.25fr;gap:20px}.typecard{min-height:290px;display:grid;place-items:center;text-align:center;padding:26px;border-radius:23px;color:#fff;background:radial-gradient(circle at 15% 10%,#ffffff40,transparent 35%),linear-gradient(145deg,var(--p),var(--g));box-shadow:0 18px 40px #4967e838}.emoji{font-size:3rem}.code{font-size:clamp(3.6rem,9vw,5.5rem);line-height:1;font-weight:950;letter-spacing:-.07em}.typename{font-weight:900;line-height:1.45}.summary,.section{padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff}.summary h2{font-size:clamp(1.7rem,4vw,2.35rem);letter-spacing:-.04em;margin:0 0 12px}.summary>p{color:var(--muted);line-height:1.75;word-break:keep-all}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.box{padding:15px;border-radius:15px;background:#f7f9fd}.label{color:var(--muted);font-size:.8rem;font-weight:900;margin-bottom:6px}.value{font-weight:900;line-height:1.45}.section{margin-top:18px}.section h3{margin:0 0 14px}.dims{display:grid;gap:13px}.dim{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:9px;text-align:center;font-weight:900}.dtrack{display:flex;height:15px;border-radius:999px;overflow:hidden;background:#edf0f6}.left{background:#7489ed}.right{background:#35b8a8}.dimnames{display:flex;justify-content:space-between;margin-top:4px;color:var(--muted);font-size:.72rem}.tags{display:flex;flex-wrap:wrap;gap:8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.small{margin:18px 0 0;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.55}.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);opacity:0;padding:11px 16px;border-radius:11px;color:#fff;background:#182238;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.wrap{width:min(100% - 16px,920px);padding-top:16px}.hero{grid-template-columns:1fr;padding:28px 20px 16px}.visual{min-height:270px}.startrow{flex-direction:column}.note{margin:12px 20px 26px}.quiz,.result{padding:22px 17px}.resulttop{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.question{min-height:125px}.meta span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">⚗️</div>School Lab MBTI</div>
+
+  <section id="start" class="screen active">
+    <div class="card">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">🧪 학교생활 속 선택으로 알아보는 나</div>
+          <h1>교실과 실험실에서<br>발견하는 <span class="grad">나의 MBTI</span></h1>
+          <p>모둠 실험, 수행평가, 발표, 동아리 활동 상황을 선택하면 MBTI 유형과 함께 <b>화학생물공학 탐구에서 잘 맞는 역할과 연구 방식</b>을 알려 줍니다.</p>
+          <div class="chips"><span class="chip">반응·공정</span><span class="chip">생명·환경</span><span class="chip">실험·데이터</span></div>
+          <div class="startrow">
+            <input id="name" maxlength="12" placeholder="이름 또는 별명 (선택)">
+            <button id="startBtn" class="primary">테스트 시작 →</button>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="molecule">
+            <div class="atom a">Chem</div><div class="atom b">Bio</div><div class="atom c">Eng</div>
+          </div>
+        </div>
+      </div>
+      <div class="note">이 테스트는 학교생활을 소재로 만든 자기이해용 콘텐츠이며, 전문적인 심리검사나 진로 적성검사를 대신하지 않습니다.</div>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="card quiz">
+      <div class="meta"><span id="progressText"></span><span>가장 나다운 쪽을 선택하세요</span></div>
+      <div class="track"><div id="progressBar" class="bar"></div></div>
+      <div id="qnum" class="qnum"></div>
+      <h2 id="qtext" class="question"></h2>
+      <div class="choices">
+        <button id="aBtn" class="choice"></button>
+        <button id="bBtn" class="choice"></button>
+      </div>
+      <div class="qfoot"><button id="backBtn" class="textbtn">← 이전 질문</button><button id="homeBtn" class="textbtn">처음부터</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="card result">
+      <div class="resulttop">
+        <div class="typecard"><div><div id="emoji" class="emoji"></div><div id="code" class="code"></div><div id="typeTitle" class="typename"></div></div></div>
+        <div class="summary">
+          <div class="eyebrow">🔬 학교생활과 진로를 함께 본 결과</div>
+          <h2 id="heading"></h2><p id="desc"></p>
+          <div class="grid">
+            <div class="box"><div class="label">잘 맞는 프로젝트 역할</div><div id="role" class="value"></div></div>
+            <div class="box"><div class="label">탐구 방식</div><div id="research" class="value"></div></div>
+            <div class="box"><div class="label">강점</div><div id="strength" class="value"></div></div>
+            <div class="box"><div class="label">성장 포인트</div><div id="growth" class="value"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="section"><h3>나의 네 가지 선호 지표</h3><div id="dims" class="dims"></div></div>
+      <div class="section"><h3>추천 탐구 키워드</h3><div id="tags" class="tags"></div></div>
+      <div class="actions"><button id="copyBtn" class="primary">결과 복사</button><button id="retryBtn" class="secondary">다시 테스트</button></div>
+      <p class="small">같은 유형이어도 사람마다 경험과 성향은 다릅니다. 결과는 나의 선택 경향을 돌아보는 참고 자료로 활용하세요.</p>
+    </div>
+  </section>
+</div>
+<div id="toast" class="toast">결과를 복사했습니다.</div>
+
+<script>
+const Q=[
+["새 학기 첫 모둠 활동에서 나는?","먼저 말을 걸고 역할을 정하며 분위기를 연다.","E","상황을 살펴본 뒤 필요한 순간에 의견을 낸다.","I"],
+["수행평가가 한 달 뒤라고 공지되면?","마감일까지 할 일을 나누고 일정을 먼저 정한다.","J","자료를 보며 방향이 잡힐 때부터 유연하게 진행한다.","P"],
+["실험 결과가 예상과 다르게 나왔을 때?","측정값과 실험 조건부터 다시 확인한다.","S","새로운 원리나 가정이 숨어 있을 가능성을 떠올린다.","N"],
+["모둠원이 준비를 하지 않아 갈등이 생겼다면?","역할과 책임을 기준으로 문제를 정리한다.","T","상대의 사정을 듣고 모두가 받아들일 해결책을 찾는다.","F"],
+["과학 발표를 맡았을 때 더 편한 방식은?","친구들의 반응을 보며 현장에서 자연스럽게 설명한다.","E","말할 내용을 충분히 정리하고 연습한 뒤 발표한다.","I"],
+["새 과학 개념을 공부할 때 더 끌리는 설명은?","실험 사례와 실제 수치가 자세한 설명","S","여러 현상을 하나의 원리로 연결하는 큰 그림","N"],
+["친구가 실험 오차 때문에 속상해할 때?","오차 원인과 수정 방법을 같이 찾아준다.","T","속상한 마음을 공감한 뒤 함께 다시 해보자고 한다.","F"],
+["시험 기간 공부 계획은?","과목별 분량과 시간을 정해 계획대로 진행한다.","J","그날의 이해도와 집중 상태에 따라 바꾼다.","P"],
+["친하지 않은 반 친구들과 함께 있게 되면?","먼저 화제를 꺼내 대화에 참여한다.","E","상황에 적응하며 익숙해진 뒤 이야기한다.","I"],
+["새로운 실험 장비를 처음 보았을 때?","사용법, 측정 범위, 정확도가 궁금하다.","S","이 장비로 어떤 새로운 탐구를 할 수 있을지 궁금하다.","N"],
+["두 탐구 주제 중 하나를 골라야 한다면?","자료 확보와 실현 가능성을 비교한다.","T","모둠원들이 느끼는 흥미와 의미를 중요하게 본다.","F"],
+["제출 전날 더 좋은 아이디어가 떠올랐다면?","기존 구조를 유지하고 완성도를 점검한다.","J","시간이 허용하는 만큼 새 아이디어를 반영한다.","P"],
+["과학 축제 부스를 운영한다면?","방문객에게 먼저 다가가 원리를 설명한다.","E","장치 상태를 확인하고 질문에 깊이 답한다.","I"],
+["탐구 보고서에서 더 자신 있는 부분은?","과정, 관찰 결과, 수치를 정확히 정리하는 부분","S","결과의 의미를 해석하고 후속 탐구를 제안하는 부분","N"],
+["친구가 진로 고민을 이야기하면?","선택지의 장단점과 현실 조건을 분석한다.","T","친구가 중요하게 생각하는 가치와 감정을 듣는다.","F"],
+["실험 중 계획에 없던 변수가 생기면?","원래 계획을 최대한 유지하고 통제한다.","J","새 조건에 맞춰 방법을 바꾸며 가능성을 본다.","P"],
+["동아리 첫날 나는?","여러 사람과 인사하며 활동 이야기를 나눈다.","E","활동 내용을 먼저 파악하고 관심이 맞는 사람과 대화한다.","I"],
+["화학생물공학 분야에서 더 흥미로운 장면은?","공정의 온도·압력·수율을 정밀하게 조절하는 장면","S","생명·환경·소재 기술을 연결해 새 시스템을 만드는 장면","N"],
+["실험실 안전수칙을 어긴 친구를 보면?","위험성을 분명히 설명하고 즉시 바로잡게 한다.","T","민망하지 않도록 조심스럽게 알려 함께 수정한다.","F"],
+["방학 자율 탐구를 진행한다면?","초기에 목표, 방법, 결과물 형식을 정한다.","J","자료를 탐색하며 흥미로운 방향으로 발전시킨다.","P"]
+];
+
+const R={
+INTJ:["🧬","공정 최적화를 설계하는 전략가","복잡한 현상을 구조화하고 더 효율적인 방법을 설계하는 데 강합니다. 실험 결과를 넘어 공정 전체를 개선할 방법까지 찾는 편입니다.","연구 설계·데이터 분석 총괄","가설 설정 → 변수 통제 → 최적 조건 도출","장기적 설계, 논리적 분석","아이디어를 팀원과 더 자주 공유하기",["공정 최적화","반응속도 모델링","전산 시뮬레이션"]],
+INTP:["🔭","반응 원리를 파고드는 해석가","당연해 보이는 결과에도 질문을 던지고 여러 설명을 비교합니다. 원리와 오차를 깊이 분석하는 탐구에 강합니다.","이론 분석·오차 원인 탐색","개념 연결 → 가설 비교 → 모형 수정","원리 탐구, 비판적 사고","마감과 결과물 완성 관리하기",["반응 메커니즘","분자 모델링","오차 분석"]],
+ENTJ:["🏭","연구 프로젝트를 이끄는 공정 리더","목표를 빠르게 정하고 사람과 자원을 효율적으로 배치합니다. 팀이 결과를 완성하도록 추진하는 힘이 있습니다.","팀장·일정 및 성과 관리","목표 설정 → 역할 분담 → 성과 검증","추진력, 의사결정","팀원의 의견과 과정도 살피기",["스케일업","공정 운영","프로젝트 관리"]],
+ENTP:["⚡","새로운 공정을 떠올리는 혁신가","익숙한 방법보다 새로운 가능성을 찾고 서로 다른 기술을 연결합니다. 토론을 통해 아이디어를 빠르게 발전시킵니다.","융합 주제·아이디어 기획","문제 재정의 → 아이디어 → 빠른 검증","발상력, 변화 대응","좋은 아이디어를 끝까지 완성하기",["바이오리파이너리","신소재","프로토타이핑"]],
+INFJ:["🌿","지속가능한 기술을 설계하는 기획자","과학 기술이 사람과 환경에 미치는 영향을 깊이 생각합니다. 실험 결과를 사회적 의미와 연결하는 데 강합니다.","연구 방향·의미 정리","가치 탐색 → 근거 분석 → 대안 제시","통찰력, 책임감","완벽한 준비보다 실행을 앞당기기",["그린 케미스트리","환경 공정","탄소 자원화"]],
+INFP:["🌱","가치 있는 변화를 찾는 바이오 탐구자","생명과 환경을 존중하는 주제에 깊이 몰입합니다. 정해진 틀보다 자신만의 관점으로 문제를 바라봅니다.","윤리적 관점·탐구 의미 제안","가치 발견 → 사례 탐색 → 관점 제시","공감, 창의성","생각을 구체적 데이터로 연결하기",["바이오소재","생분해성 고분자","생명공학"]],
+ENFJ:["🤝","협업 연구를 성장시키는 리더","팀원의 장점을 발견하고 모두가 참여하도록 이끕니다. 어려운 과학 내용을 이해하기 쉽게 설명합니다.","협업 조정·발표","목표 공유 → 역할 조정 → 결과 전달","소통, 동기 부여","자신의 분석도 분명히 표현하기",["과학 소통","협업 실험","기술의 사회적 영향"]],
+ENFP:["🌈","탐구 가능성을 넓히는 융합 촉진자","새로운 사람과 아이디어에서 에너지를 얻고 예상하지 못한 연결을 발견합니다.","브레인스토밍·콘텐츠 기획","호기심 → 분야 연결 → 체험형 결과물","창의성, 표현력","탐구 범위를 줄이고 핵심에 집중하기",["화학·생명 융합","인터랙티브 웹앱","창의 실험"]],
+ISTJ:["📋","정확한 실험을 완성하는 품질 관리자","절차와 기준을 꼼꼼히 지키며 신뢰할 수 있는 데이터를 만듭니다. 기록과 반복 측정에 강합니다.","실험 절차·기록 관리","표준 절차 → 반복 측정 → 신뢰도 확인","정확성, 책임감","예상 밖 결과도 가능성으로 보기",["품질 관리","분석화학","공정 안전"]],
+ISFJ:["🧫","안전한 연구를 만드는 지원가","팀에 필요한 일을 세심하게 살피고 안전한 실험 환경을 유지합니다.","실험 안전·자료 정리","위험 확인 → 세밀한 관찰 → 안정적 수행","배려, 관찰력","아이디어와 성과를 적극적으로 알리기",["실험 안전","바이오 공정","의약 품질"]],
+ESTJ:["📈","공정을 체계적으로 운영하는 실행가","기준과 목표를 분명히 세우고 계획대로 결과를 만들어 냅니다.","진행 관리·실행 계획","목표 수치 → 절차 관리 → 결과 평가","조직력, 실행력","새 접근법을 검토할 여유 만들기",["생산 공정","공정 제어","자원 관리"]],
+ESFJ:["🗣️","연구팀을 연결하는 커뮤니케이터","사람들의 반응을 살피고 팀이 편안하게 협력하도록 만듭니다.","팀 소통·발표 운영","의견 수렴 → 협력 → 쉬운 전달","협력, 전달력","인기보다 데이터의 결론도 지키기",["과학 홍보","사용자 중심 기술","보건·환경"]],
+ISTP:["🛠️","실험 장비를 해결하는 트러블슈터","문제가 생기면 직접 상태를 확인하고 빠르게 해결합니다. 이론을 실제 장치와 연결하는 데 강합니다.","장비 조작·문제 해결","현상 확인 → 원인 분리 → 즉시 수정","실용적 분석, 침착함","해결 과정을 체계적으로 기록하기",["센서","반응기 설계","장비 개선"]],
+ISFP:["🎨","생명과 소재를 섬세하게 다루는 설계자","직접 관찰한 특징을 바탕으로 자연스럽고 조화로운 해결책을 찾습니다.","시각화·소재 관찰","관찰 → 비교 → 친환경 대안 제작","유연성, 감각","관찰을 수치와 근거로 표현하기",["바이오소재","고분자","표면 특성"]],
+ESTP:["🚀","현장의 문제를 해결하는 공정 해결사","빠르게 상황을 파악하고 직접 움직이며 실제로 작동하는 해결책을 만듭니다.","현장 실험·즉각 대응","빠른 실행 → 현장 관찰 → 개선","순발력, 행동력","장기 영향과 원리도 분석하기",["파일럿 실험","공정 개선","안전 대응"]],
+ESFP:["🎤","과학을 생생하게 전달하는 프레젠터","사람들과 함께 활동하며 과학을 쉽고 재미있게 보여주는 데 강합니다.","시연·발표·체험 운영","흥미 발견 → 체험 → 대중적 전달","표현력, 친화력","재미와 함께 분석의 깊이 확보하기",["과학 시연","교육 웹앱","환경 캠페인"]]
+};
+
+const dims=[["E","I","외향","내향"],["S","N","현실","직관"],["T","F","사고","감정"],["J","P","판단","인식"]];
+const $=id=>document.getElementById(id);
+let idx=0,answers=[],user="";
+
+function screen(id){["start","quiz","result"].forEach(x=>$(x).classList.remove("active"));$(id).classList.add("active");scrollTo({top:0,behavior:"smooth"})}
+function render(){
+ const q=Q[idx],n=idx+1;
+ $("progressText").textContent=`${n} / ${Q.length}`;$("progressBar").style.width=`${n/Q.length*100}%`;
+ $("qnum").textContent=`QUESTION ${String(n).padStart(2,"0")}`;$("qtext").textContent=q[0];
+ $("aBtn").innerHTML=`<span class="key">A</span>${q[1]}`;$("bBtn").innerHTML=`<span class="key">B</span>${q[3]}`;$("backBtn").disabled=idx===0;
+}
+function choose(letter){answers[idx]=letter;if(idx<Q.length-1){idx++;render()}else showResult()}
+function scores(){const s={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};answers.forEach(x=>s[x]++);return s}
+function showResult(){
+ const s=scores(),type=(s.E>s.I?"E":"I")+(s.S>s.N?"S":"N")+(s.T>s.F?"T":"F")+(s.J>s.P?"J":"P"),d=R[type];
+ $("emoji").textContent=d[0];$("code").textContent=type;$("typeTitle").textContent=d[1];$("heading").textContent=`${user||"당신"}의 유형은 ${type}`;
+ $("desc").textContent=d[2];$("role").textContent=d[3];$("research").textContent=d[4];$("strength").textContent=d[5];$("growth").textContent=d[6];
+ $("tags").innerHTML=d[7].map(x=>`<span class="tag"># ${x}</span>`).join("");
+ $("dims").innerHTML=dims.map(x=>{const total=s[x[0]]+s[x[1]],l=Math.round(s[x[0]]/total*100),r=100-l;return `<div class="dim"><div>${x[0]}<br><small>${l}%</small></div><div><div class="dtrack"><div class="left" style="width:${l}%"></div><div class="right" style="width:${r}%"></div></div><div class="dimnames"><span>${x[2]}</span><span>${x[3]}</span></div></div><div>${x[1]}<br><small>${r}%</small></div></div>`}).join("");
+ screen("result");
+}
+function reset(){idx=0;answers=[];screen("start")}
+$("startBtn").onclick=()=>{user=$("name").value.trim();idx=0;answers=[];screen("quiz");render()};
+$("name").addEventListener("keydown",e=>{if(e.key==="Enter")$("startBtn").click()});
+$("aBtn").onclick=()=>choose(Q[idx][2]);$("bBtn").onclick=()=>choose(Q[idx][4]);
+$("backBtn").onclick=()=>{if(idx>0){idx--;render()}};$("homeBtn").onclick=reset;$("retryBtn").onclick=reset;
+$("copyBtn").onclick=()=>{const type=$("code").textContent,d=R[type],text=`학교생활 MBTI 결과\n${user||"나"}: ${type} - ${d[1]}\n추천 역할: ${d[3]}\n탐구 방식: ${d[4]}\n키워드: ${d[7].join(", ")}`;navigator.clipboard.writeText(text).then(()=>{const t=$("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)})};
+</script>
+</body>
+</html>
