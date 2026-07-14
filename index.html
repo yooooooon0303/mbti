@@ -154,7 +154,4 @@ $("copyBtn").onclick=()=>{const type=$("code").textContent,d=R[type],text=`학�
 </script>
 </body>
 </html>
-$("copyBtn").onclick=()=>{const type=$("code").textContent,d=R[type],text=`학교생활 MBTI 결과\n${user||"나"}: ${type} - ${d[1]}\n추천 역할: ${d[3]}\n탐구 방식: ${d[4]}\n키워드: ${d[7].join(", ")}`;navigator.clipboard.writeText(text).then(()=>{const t=$("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)})};
-</script>
-</body>
 </html>
